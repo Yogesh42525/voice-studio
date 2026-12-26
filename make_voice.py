@@ -29,7 +29,7 @@ with open(raw_mp3, "wb") as f:
         if chunk:
             f.write(chunk)
 
-out_mp3 = os.path.join(WORK, "voice.mp3")
+out_mp3 = os.path.join(WORK, "sneeze_voice.mp3")
 subprocess.run([
     "ffmpeg", "-y", "-i", raw_mp3,
     "-af", "atempo=1.28",
