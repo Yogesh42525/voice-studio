@@ -1,0 +1,49 @@
+name: Voice Generator
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "script.txt"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and elevenlabs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install -q --upgrade pip
+          python3 -m pip install -q elevenlabs
+
+      - name: Generate voice.mp3
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 -u make_voice.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: voice-only
+          path: voice.mp3
+          if-no-files-found: error
+
+      - name: Commit voice.mp3 to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add voice.mp3
+          git diff --cached --quiet || git commit -m "Update voice.mp3 [skip ci]"
+          git push || true
