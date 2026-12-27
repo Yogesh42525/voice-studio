@@ -1,7 +1,12 @@
 name: Voice Generator
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      script_file:
+        description: "Script file to use"
+        required: false
+        default: "script.txt"
 
 permissions:
   contents: write
@@ -24,6 +29,7 @@ jobs:
       - name: Generate voice.mp3
         env:
           ELEVENLABS_API_KEY: "sk_37688e8aad83c9f41c74c86e6cfb31c149f75aaa6e302058"
+          SCRIPT_FILE: ${{ github.event.inputs.script_file || 'script.txt' }}
         run: python3 -u make_voice.py
       - name: Commit voice.mp3 back
         run: |

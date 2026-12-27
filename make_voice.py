@@ -1,7 +1,7 @@
 import os, re, subprocess, sys
 
 WORK = os.path.abspath(os.path.dirname(__file__))
-script_name = os.environ.get("SCRIPT_FILE", "script.txt")
+script_name = os.environ.get("SCRIPT_FILE", "script.txt").strip()
 script_path = os.path.join(WORK, script_name)
 raw_script = open(script_path, encoding="utf-8").read().strip()
 if not raw_script:
