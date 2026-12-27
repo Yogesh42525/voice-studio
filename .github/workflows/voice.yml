@@ -1,8 +1,6 @@
 name: Voice Generator
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch: {}
 
 permissions:
@@ -11,7 +9,7 @@ permissions:
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,14 +21,14 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           python3 -m pip install -q --upgrade pip
           python3 -m pip install -q elevenlabs
-      - name: Generate 3 voiceovers
+      - name: Generate voice.mp3
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: python3 -u make_voice.py
-      - name: Commit MP3s back
+      - name: Commit voice.mp3 back
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add voice_*.mp3
-          git diff --cached --quiet || git commit -m "Update 3 voiceovers [skip ci]"
+          git add voice.mp3
+          git diff --cached --quiet || git commit -m "Update voice.mp3 [skip ci]"
           git push || true
