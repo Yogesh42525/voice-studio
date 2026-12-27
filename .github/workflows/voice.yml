@@ -23,7 +23,7 @@ jobs:
           python3 -m pip install -q elevenlabs
       - name: Generate voice.mp3
         env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY: "sk_37688e8aad83c9f41c74c86e6cfb31c149f75aaa6e302058"
         run: python3 -u make_voice.py
       - name: Commit voice.mp3 back
         run: |

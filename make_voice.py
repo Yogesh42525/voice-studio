@@ -1,12 +1,12 @@
 import os, re, subprocess, sys
 
 WORK = os.path.abspath(os.path.dirname(__file__))
-script_path = os.path.join(WORK, "script.txt")
+script_name = os.environ.get("SCRIPT_FILE", "script.txt")
+script_path = os.path.join(WORK, script_name)
 raw_script = open(script_path, encoding="utf-8").read().strip()
 if not raw_script:
-    raise RuntimeError("script.txt is empty")
+    raise RuntimeError(f"{script_name} is empty")
 
-# Strip any [tags] so they are never spoken
 clean_text = re.sub(r"\[[^\]]+\]", "", raw_script)
 clean_text = " ".join(clean_text.split())
 print("VOICE TEXT:", clean_text, flush=True)
@@ -14,7 +14,7 @@ print("VOICE TEXT:", clean_text, flush=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "elevenlabs"], check=True)
 from elevenlabs.client import ElevenLabs
 
-api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+api_key = os.environ.get("ELEVENLABS_API_KEY", "sk_37688e8aad83c9f41c74c86e6cfb31c149f75aaa6e302058").strip()
 if not api_key:
     raise RuntimeError("Missing ELEVENLABS_API_KEY secret")
 
@@ -39,8 +39,6 @@ with open(raw_mp3, "wb") as f:
             f.write(chunk)
 
 out_mp3 = os.path.join(WORK, "voice.mp3")
-
-# Remove gaps/silence + Roblox rant speed/pitch + punchy compressor
 audio_filter = (
     "silenceremove=start_periods=1:start_threshold=-40dB:start_duration=0.02,"
     "areverse,"
@@ -58,5 +56,4 @@ subprocess.run([
     "-c:a", "libmp3lame", "-b:a", "192k",
     out_mp3,
 ], check=True)
-
 print("=== DONE: voice.mp3 ===", flush=True)
