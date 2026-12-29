@@ -19,7 +19,7 @@ if not api_key:
     raise RuntimeError("Missing ELEVENLABS_API_KEY secret")
 
 client = ElevenLabs(api_key=api_key)
-voice_id = os.environ.get("VOICE_ID", "pNInz6obpgDQGcFmaJgB")  # Adam
+voice_id = os.environ.get("VOICE_ID", "SHJeg1jtED7EW6Zr6rHc")  # Adam
 
 raw_mp3 = os.path.join(WORK, "voice_raw.mp3")
 audio = client.text_to_speech.convert(
